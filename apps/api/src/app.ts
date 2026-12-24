@@ -697,8 +697,14 @@ export async function buildApp() {
       },
     });
 
+    const proto = (req.headers["x-forwarded-proto"] as string | undefined)?.split(",")[0]?.trim() || req.protocol || "http";
+    const host = (req.headers["x-forwarded-host"] as string | undefined)?.split(",")[0]?.trim() || req.headers.host;
     const port = process.env.PORT ?? "4000";
-    const localMcpUrl = `http://127.0.0.1:${port}/mcp`;
+    const localMcpUrl =
+      process.env.MCP_INTERNAL_URL?.trim() ||
+      (process.env.VERCEL && host
+        ? `${proto}://${host}/mcp`
+        : process.env.MCP_RESOURCE_URL?.trim() || `http://127.0.0.1:${port}/mcp`);
 
     const result = await runGenieTurn({
       message: body.message,

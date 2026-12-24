@@ -1,8 +1,13 @@
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+  process.env.NEXT_PUBLIC_API_URL !== undefined
+    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")
+    : process.env.API_SERVICE_URL
+      ? process.env.API_SERVICE_URL.replace(/\/$/, "")
+      : "";
 
 export const MCP_URL =
-  process.env.NEXT_PUBLIC_MCP_URL?.replace(/\/$/, "") || `${API_URL}/mcp`;
+  process.env.NEXT_PUBLIC_MCP_URL?.replace(/\/$/, "") ||
+  (API_URL ? `${API_URL}/mcp` : typeof window !== "undefined" ? `${window.location.origin}/mcp` : "/mcp");
 
 const TOKEN_KEY = "tg_bearer_token";
 
