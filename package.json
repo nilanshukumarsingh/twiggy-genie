@@ -1,0 +1,33 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie — Order intelligently. Anywhere.",
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "dev": "pnpm --filter @twiggy/api dev & pnpm --filter @twiggy/web dev",
+    "dev:api": "pnpm --filter @twiggy/api dev",
+    "dev:web": "pnpm --filter @twiggy/web dev",
+    "build": "pnpm -r --sort build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter @twiggy/db db:generate",
+    "db:migrate": "pnpm --filter @twiggy/db db:migrate",
+    "db:push": "pnpm --filter @twiggy/db db:push",
+    "db:seed": "pnpm --filter @twiggy/db db:seed",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "mcp:smoke": "node scripts/mcp-smoke.mjs",
+    "eval": "pnpm --filter @twiggy/evals eval",
+    "eval:contract": "pnpm --filter @twiggy/evals eval:contract",
+    "eval:agent": "pnpm --filter @twiggy/evals eval:agent"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
