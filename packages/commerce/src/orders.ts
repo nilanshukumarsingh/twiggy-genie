@@ -549,7 +549,7 @@ export async function placeOrder(
 
       return created;
     },
-    { isolationLevel: "Serializable" }
+    { isolationLevel: "Serializable", maxWait: 10000, timeout: 25000 }
   );
 
   return {

@@ -59,38 +59,6 @@ async function main() {
     `Seeding ${restaurantsRaw.length} restaurants and ${dishesRaw.length} dishes (idempotent)...`
   );
 
-  // Batch upsert restaurants
-  for (const r of restaurantsRaw) {
-    await prisma.restaurant.upsert({
-      where: { id: r.id },
-      update: {
-        name: r.name,
-        city: r.city,
-        cuisine: r.cuisine,
-        description: r.description,
-        latitude: r.lat,
-        longitude: r.lng,
-        rating: r.rating,
-        openHours: r.open_hours,
-        isOpen: r.is_open,
-        priceBand: r.price_band,
-      },
-      create: {
-        id: r.id,
-        name: r.name,
-        city: r.city,
-        cuisine: r.cuisine,
-        description: r.description,
-        latitude: r.lat,
-        longitude: r.lng,
-        rating: r.rating,
-        openHours: r.open_hours,
-        isOpen: r.is_open,
-        priceBand: r.price_band,
-      },
-    });
-  }
-
   // Validate restaurant references before inserting dishes
   const validRestaurantIds = new Set(restaurantsRaw.map((r) => r.id));
   for (const d of dishesRaw) {
@@ -99,44 +67,45 @@ async function main() {
     }
   }
 
-  // Upsert dishes in chunks for speed and stability
-  const chunkSize = 100;
+  // Fast idempotent bulk insert for restaurants
+  await prisma.restaurant.createMany({
+    data: restaurantsRaw.map((r) => ({
+      id: r.id,
+      name: r.name,
+      city: r.city,
+      cuisine: r.cuisine,
+      description: r.description,
+      latitude: r.lat,
+      longitude: r.lng,
+      rating: r.rating,
+      openHours: r.open_hours,
+      isOpen: r.is_open,
+      priceBand: r.price_band,
+    })),
+    skipDuplicates: true,
+  });
+
+  // Fast idempotent bulk insert for dishes in chunks
+  const chunkSize = 500;
   for (let i = 0; i < dishesRaw.length; i += chunkSize) {
     const chunk = dishesRaw.slice(i, i + chunkSize);
-    await prisma.$transaction(
-      chunk.map((d) => {
-        const allergens = normalizeAllergens(d.allergens);
-        return prisma.dish.upsert({
-          where: { id: d.id },
-          update: {
-            restaurantId: d.restaurant_id,
-            name: d.name,
-            pricePaise: rupeesToPaise(d.price),
-            vegType: d.veg_type as VegType,
-            jainFriendly: d.jain_friendly,
-            spiceLevel: d.spice_level,
-            allergens,
-            allergenKnown: true,
-            prepMinutes: d.prep_minutes,
-            rating: d.rating,
-          },
-          create: {
-            id: d.id,
-            restaurantId: d.restaurant_id,
-            name: d.name,
-            description: "",
-            pricePaise: rupeesToPaise(d.price),
-            vegType: d.veg_type as VegType,
-            jainFriendly: d.jain_friendly,
-            spiceLevel: d.spice_level,
-            allergens,
-            allergenKnown: true,
-            prepMinutes: d.prep_minutes,
-            rating: d.rating,
-          },
-        });
-      })
-    );
+    await prisma.dish.createMany({
+      data: chunk.map((d) => ({
+        id: d.id,
+        restaurantId: d.restaurant_id,
+        name: d.name,
+        description: "",
+        pricePaise: rupeesToPaise(d.price),
+        vegType: d.veg_type as VegType,
+        jainFriendly: d.jain_friendly,
+        spiceLevel: d.spice_level,
+        allergens: normalizeAllergens(d.allergens),
+        allergenKnown: true,
+        prepMinutes: d.prep_minutes,
+        rating: d.rating,
+      })),
+      skipDuplicates: true,
+    });
   }
 
   const [rCount, dCount] = await Promise.all([

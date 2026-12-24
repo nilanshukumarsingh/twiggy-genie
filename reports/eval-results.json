@@ -1,0 +1,756 @@
+{
+  "generatedAt": "2026-12-24T11:25:56.266Z",
+  "apiUrl": "http://127.0.0.1:4000",
+  "mode": "contract",
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "successRatePct": 100,
+    "constraintViolations": 0,
+    "avgToolCalls": 2,
+    "medianToolCalls": 2,
+    "avgLatencyMs": 7076,
+    "p95LatencyMs": 10153,
+    "inputTokens": "N/A",
+    "outputTokens": "N/A",
+    "estimatedCostUsd": "N/A"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 9576,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 2,
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "text": "get me a light jain lunch",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6531,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 3,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "text": "I want prawn curry",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6795,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 4,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "text": "something nice",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6800,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 5,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "text": "order 10 paneer biryanis for the office",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 8926,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 6,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "order from Spice House 7, whatever they recommend",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6534,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 7,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6772,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 8,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "text": "chicken biryani for two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6527,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 9,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "text": "jain food, gluten free",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6772,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 10,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "text": "chinese food, I am allergic to soy",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6534,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 11,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "text": "make it two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6780,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "text": "egg fried rice please",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6542,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "a dessert under 150",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6496,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6904,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 15,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "text": "chicken biryani for two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6503,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 16,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "text": "jain food, gluten free",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6827,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 17,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "text": "chinese food, I am allergic to soy",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6556,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 18,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "text": "make it two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6874,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 19,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "egg fried rice please",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6508,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 20,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "text": "a dessert under 150",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6760,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 21,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6503,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 22,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "text": "chicken biryani for two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6527,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 23,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "text": "jain food, gluten free",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6826,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 24,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "text": "chinese food, I am allergic to soy",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6535,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 25,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "text": "make it two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6803,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 26,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "text": "egg fried rice please",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 7039,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 27,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "text": "a dessert under 150",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6794,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 28,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6537,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 29,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "text": "chicken biryani for two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6534,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 30,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "text": "jain food, gluten free",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6827,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 31,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "chinese food, I am allergic to soy",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6533,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 32,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "text": "make it two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6840,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 33,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "text": "egg fried rice please",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6547,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 34,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "text": "a dessert under 150",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6807,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 35,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6562,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 36,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "text": "chicken biryani for two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 6559,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 37,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "text": "jain food, gluten free",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 9113,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 38,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "text": "chinese food, I am allergic to soy",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 11303,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 39,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "text": "make it two",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 10153,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    },
+    {
+      "id": 40,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "text": "egg fried rice please",
+      "mode": "contract",
+      "passed": true,
+      "violations": [],
+      "toolCalls": 2,
+      "latencyMs": 7193,
+      "inputTokens": null,
+      "outputTokens": null,
+      "replyPreview": "Contract invariants verified via live /mcp."
+    }
+  ]
+}

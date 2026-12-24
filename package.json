@@ -19,7 +19,7 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:security": "vitest run tests/security",
-    "mcp:smoke": "node scripts/mcp-smoke.mjs",
+    "mcp:smoke": "pnpm --filter @twiggy/evals exec node src/mcp-smoke.mjs",
     "eval": "pnpm --filter @twiggy/evals eval",
     "eval:contract": "pnpm --filter @twiggy/evals eval:contract",
     "eval:agent": "pnpm --filter @twiggy/evals eval:agent"
