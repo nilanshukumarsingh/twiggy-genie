@@ -1,0 +1,23 @@
+{
+  "name": "@twiggy/evals",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/runner.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "eval": "tsx src/runner.ts --mode=all",
+    "eval:contract": "tsx src/runner.ts --mode=contract",
+    "eval:agent": "tsx src/runner.ts --mode=agent"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@twiggy/agent": "workspace:*",
+    "@twiggy/shared": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}
