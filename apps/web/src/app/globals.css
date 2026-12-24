@@ -3,23 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --surface: #f5f5f7;
+  --surface: #f7f7f9;
   --surface-elevated: #ffffff;
   --surface-card: #ffffff;
-  --surface-panel: #eceef2;
+  --surface-panel: #eceef3;
   --ink: #111318;
-  --ink-muted: #5d6473;
-  --border-subtle: rgba(17, 19, 24, 0.09);
+  --ink-muted: #5a6170;
+  --border-subtle: rgba(17, 19, 24, 0.08);
 }
 
 .dark {
-  --surface: #111216;
-  --surface-elevated: #181a20;
-  --surface-card: #1f222a;
-  --surface-panel: #262932;
-  --ink: #f4f5f7;
-  --ink-muted: #9aa1b2;
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --surface: #0e1014;
+  --surface-elevated: #14171d;
+  --surface-card: #1a1d25;
+  --surface-panel: #222631;
+  --ink: #f5f6f8;
+  --ink-muted: #98a0b2;
+  --border-subtle: rgba(255, 255, 255, 0.075);
 }
 
 * {
@@ -33,9 +33,22 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
-/* Smooth custom cursor hiding native pointer only on desktop fine pointers */
+.hero-glow {
+  background:
+    radial-gradient(600px circle at 20% 10%, rgba(255, 90, 54, 0.16), transparent 55%),
+    radial-gradient(500px circle at 85% 25%, rgba(255, 154, 68, 0.12), transparent 55%);
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(154, 161, 178, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 161, 178, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   body.custom-cursor-active,
   body.custom-cursor-active a,
@@ -52,7 +65,6 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
-/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

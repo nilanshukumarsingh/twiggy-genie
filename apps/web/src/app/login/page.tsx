@@ -25,7 +25,7 @@ export default function LoginPage() {
       setStoredToken(res.token);
       await refreshUser();
       showToast("Welcome back!");
-      router.push("/");
+      router.push("/genie");
     } catch (err: any) {
       showToast(err.message || "Invalid credentials", "error");
     } finally {

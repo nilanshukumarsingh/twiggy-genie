@@ -36,7 +36,7 @@ export default function SignupPage() {
       setStoredToken(res.token);
       await refreshUser();
       showToast("Account created! Welcome to Twiggy Genie.");
-      router.push("/");
+      router.push("/genie");
     } catch (err: any) {
       showToast(err.message || "Could not create account", "error");
     } finally {

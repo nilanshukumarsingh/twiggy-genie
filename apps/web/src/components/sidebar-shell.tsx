@@ -22,7 +22,7 @@ import { useApp } from "./app-context";
 import { CartPanel } from "./cart-panel";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Genie", icon: Sparkles },
+  { href: "/genie", label: "Genie", icon: Sparkles },
   { href: "/restaurants", label: "Restaurants", icon: Store },
   { href: "/orders", label: "Orders", icon: ClipboardList },
   { href: "/integrations", label: "MCP", icon: Plug },
@@ -57,7 +57,7 @@ export function SidebarShell({
 
           <nav className="space-y-1.5">
             {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-              const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+              const active = href === "/genie" ? pathname === "/genie" : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
