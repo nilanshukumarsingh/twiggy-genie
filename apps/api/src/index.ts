@@ -1,13 +1,8 @@
-import "dotenv/config";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import dotenv from "dotenv";
 import type { FastifyInstance } from "fastify";
 import { orderSimulator } from "@twiggy/commerce";
 import { buildApp } from "./app.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 
 let appPromise: Promise<FastifyInstance> | null = null;
 
@@ -25,8 +20,22 @@ async function getApp(): Promise<FastifyInstance> {
  * Default handler export for serverless runtimes (e.g., Vercel Services).
  */
 export default async function handler(req: any, res: any) {
-  const app = await getApp();
-  app.server.emit("request", req, res);
+  try {
+    const app = await getApp();
+    app.server.emit("request", req, res);
+  } catch (err) {
+    console.error("API function init error:", err);
+    res.statusCode = 500;
+    res.setHeader("Content-Type", "application/json");
+    res.end(
+      JSON.stringify({
+        error: {
+          code: "INTERNAL_ERROR",
+          message: err instanceof Error ? err.message : "Failed to initialize API server.",
+        },
+      })
+    );
+  }
 }
 
 /**
@@ -34,6 +43,10 @@ export default async function handler(req: any, res: any) {
  */
 if (!process.env.VERCEL) {
   (async () => {
+    const dotenv = await import("dotenv");
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
+
     const app = await buildApp();
     const port = Number(process.env.PORT ?? "4000");
     const host = process.env.HOST ?? "0.0.0.0";

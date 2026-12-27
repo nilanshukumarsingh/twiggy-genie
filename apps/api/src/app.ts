@@ -2,10 +2,9 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import cookie from "@fastify/cookie";
 import rateLimit from "@fastify/rate-limit";
-import argon2 from "argon2";
 import fs from "node:fs";
 import path from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { z, ZodError } from "zod";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -159,7 +158,7 @@ export async function buildApp() {
     }
     const diet = body.diet ? normalizeDiet(body.diet) : "veg";
     const allergens = normalizeAllergens(body.allergens ?? []);
-    const passwordHash = await argon2.hash(body.password, { type: argon2.argon2id });
+    const passwordHash = await hashPassword(body.password);
 
     const user = await prisma.user.create({
       data: {
@@ -203,7 +202,7 @@ export async function buildApp() {
     if (!user || !user.passwordHash) {
       throw new AppError("UNAUTHORIZED", "Invalid email or password.", 401);
     }
-    const valid = await argon2.verify(user.passwordHash, body.password);
+    const valid = await verifyPassword(user.passwordHash, body.password);
     if (!valid) {
       throw new AppError("UNAUTHORIZED", "Invalid email or password.", 401);
     }
@@ -844,4 +843,29 @@ function formatUser(user: {
         }
       : null,
   };
+}
+
+async function hashPassword(password: string): Promise<string> {
+  try {
+    const argon2 = (await import("argon2")).default;
+    return await argon2.hash(password, { type: argon2.argon2id });
+  } catch {
+    const salt = randomBytes(16).toString("hex");
+    const derived = scryptSync(password, salt, 64).toString("hex");
+    return `$scrypt$${salt}$${derived}`;
+  }
+}
+
+async function verifyPassword(hash: string, password: string): Promise<boolean> {
+  if (hash.startsWith("$scrypt$")) {
+    const parts = hash.split("$");
+    const salt = parts[2];
+    const expectedHex = parts[3];
+    if (!salt || !expectedHex) return false;
+    const derived = scryptSync(password, salt, 64);
+    const expected = Buffer.from(expectedHex, "hex");
+    return derived.length === expected.length && timingSafeEqual(derived, expected);
+  }
+  const argon2 = (await import("argon2")).default;
+  return argon2.verify(hash, password);
 }
