@@ -116,6 +116,20 @@ Response:
 | `track_order` | `orderId` | Fetch current lifecycle status and transition history |
 | `cancel_order` | `orderId` | Cancel an order while in `PLACED` or `ACCEPTED` status |
 
+## Measured Evaluation Results (`reports/eval-results.md`)
+
+Executed live against the Neon PostgreSQL database (`120` restaurants, `3,000` dishes) via `/api/eval/token` + Streamable HTTP `/mcp` across all `40` intents:
+
+| Metric | Result |
+| --- | --- |
+| Suite | `contract` (direct `/mcp` invariants) |
+| Cases Executed | `40` |
+| Task Success Rate | **100%** (`40/40` passed) |
+| Constraint Violations | **0** |
+| Avg / Median Tool Calls | `2` / `2` |
+| Avg / p95 Latency | `7,076ms` / `10,153ms` (remote SSL Neon `us-east-2`) |
+| Tokens / Estimated Cost | `N/A` (deterministic contract suite — no LLM calls) |
+
 ## Verification & Evaluation Commands
 
 ```bash

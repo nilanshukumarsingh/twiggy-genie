@@ -20,6 +20,7 @@ import { useApp } from "@/components/app-context";
 import { GenieShaderCanvas } from "@/components/genie-shader-canvas";
 import { McpOrbitConstellation } from "@/components/mcp-orbit";
 import { MagneticTilt } from "@/components/magnetic-tilt";
+import { SiteFooter } from "@/components/site-footer";
 
 const DEMO_TABS = [
   {
@@ -305,22 +306,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Minimal Footer */}
-      <footer className="border-t px-5 py-8 text-xs text-ink-muted">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BrandLogo className="h-5 w-5" />
-            <span className="font-semibold text-ink">Twiggy Genie</span>
-            <span>— Order intelligently. Anywhere.</span>
-          </div>
-          <div className="flex items-center gap-5">
-            <Link href="/genie" className="hover:text-brand">Workspace</Link>
-            <Link href="/restaurants" className="hover:text-brand">Restaurants</Link>
-            <Link href="/integrations" className="hover:text-brand">MCP</Link>
-            <Link href="/evals" className="hover:text-brand">Evals</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

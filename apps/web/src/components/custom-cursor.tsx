@@ -8,12 +8,13 @@ export function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [pressed, setPressed] = useState(false);
+  const [label, setLabel] = useState<string | null>(null);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.45 });
-  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.45 });
+  const ringX = useSpring(mouseX, { stiffness: 300, damping: 26, mass: 0.45 });
+  const ringY = useSpring(mouseY, { stiffness: 300, damping: 26, mass: 0.45 });
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -29,10 +30,12 @@ export function CustomCursor() {
       setVisible(true);
 
       const target = e.target as HTMLElement | null;
+      const labeled = target?.closest("[data-cursor-label]") as HTMLElement | null;
       const interactive = target?.closest(
         'a, button, input, select, textarea, [role="button"], [data-cursor="hover"]'
       );
-      setHovered(Boolean(interactive));
+      setHovered(Boolean(interactive || labeled));
+      setLabel(labeled?.getAttribute("data-cursor-label") ?? null);
     };
 
     const onLeave = () => setVisible(false);
@@ -57,27 +60,40 @@ export function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
-      {/* Trailing spring ring */}
+      {/* Outer spring ring with subtle glow & optional micro-label */}
       <motion.div
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          scale: pressed ? 0.8 : hovered ? 1.55 : 1,
+          width: label ? 64 : hovered ? 52 : 36,
+          height: label ? 30 : hovered ? 52 : 36,
+          scale: pressed ? 0.85 : 1,
           opacity: visible ? 1 : 0,
-          borderColor: hovered ? "rgba(255, 90, 54, 0.85)" : "rgba(255, 90, 54, 0.45)",
-          backgroundColor: hovered ? "rgba(255, 90, 54, 0.12)" : "rgba(255, 90, 54, 0)",
+          borderColor: hovered || label ? "rgba(255, 90, 54, 0.9)" : "rgba(255, 90, 54, 0.48)",
+          backgroundColor: label
+            ? "rgba(255, 90, 54, 0.95)"
+            : hovered
+              ? "rgba(255, 90, 54, 0.14)"
+              : "rgba(255, 90, 54, 0)",
         }}
         transition={{ duration: 0.16, ease: "easeOut" }}
-        className="fixed left-0 top-0 h-9 w-9 rounded-full border-[1.5px] backdrop-blur-[1px]"
-      />
-      {/* Crisp center dot */}
+        className="fixed left-0 top-0 flex items-center justify-center rounded-full border-[1.5px] shadow-[0_0_24px_rgba(255,90,54,0.28)] backdrop-blur-[2px]"
+      >
+        {label && (
+          <span className="text-[9px] font-bold tracking-wider uppercase text-white">
+            {label}
+          </span>
+        )}
+      </motion.div>
+
+      {/* Crisp inner coral spark dot */}
       <motion.div
         style={{ x: mouseX, y: mouseY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          scale: pressed ? 0.6 : hovered ? 0.5 : 1,
-          opacity: visible ? 1 : 0,
+          scale: pressed ? 0.5 : label ? 0 : hovered ? 0.65 : 1,
+          opacity: visible && !label ? 1 : 0,
         }}
         transition={{ duration: 0.1 }}
-        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-brand shadow-[0_0_12px_rgba(255,90,54,0.9)]"
+        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-brand shadow-[0_0_14px_rgba(255,90,54,0.95)]"
       />
     </div>
   );
