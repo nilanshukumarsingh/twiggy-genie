@@ -71,6 +71,16 @@ export default function LoginPage() {
           >
             {busy ? "Signing in…" : "Sign in"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setEmail("demo@twiggygenie.app");
+              setPassword("GenieDemo@2026");
+            }}
+            className="w-full rounded-full bg-surface-panel hover:bg-brand-muted hover:text-brand py-2.5 text-xs font-semibold text-ink-muted transition-all"
+          >
+            Fill Demo Credentials (demo@twiggygenie.app)
+          </button>
         </form>
 
         <p className="text-center text-xs text-ink-muted">
