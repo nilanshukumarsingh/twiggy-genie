@@ -21,6 +21,7 @@ import { GenieShaderCanvas } from "@/components/genie-shader-canvas";
 import { McpOrbitConstellation } from "@/components/mcp-orbit";
 import { MagneticTilt } from "@/components/magnetic-tilt";
 import { SiteFooter } from "@/components/site-footer";
+import { ScrollProgressBar } from "@/components/scroll-progress";
 
 const DEMO_TABS = [
   {
@@ -74,6 +75,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <ScrollProgressBar />
       {/* Minimal Floating Header */}
       <header className="fixed top-4 inset-x-0 z-50 px-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between rounded-full bg-surface-elevated/70 backdrop-blur-xl glass-border px-4 sm:px-6 py-2.5 shadow-card">
@@ -331,6 +333,66 @@ export default function LandingPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 04 — SECURITY DEEP DIVE & MARQUEE */}
+      <section className="border-t bg-surface-elevated/30 py-20 space-y-16 overflow-hidden">
+        <div className="relative flex overflow-hidden border-y py-4 bg-surface-card/50">
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            className="flex shrink-0 gap-10 pr-10 text-xs font-mono uppercase tracking-widest text-ink-muted whitespace-nowrap"
+          >
+            {[
+              "South Indian", "North Indian", "Biryani", "Chinese", "Street Food", "Healthy", "Desserts", "Seafood",
+              "Zero Allergen Leaks", "Serializable Locks", "Hinglish Ready", "Remote MCP",
+              "South Indian", "North Indian", "Biryani", "Chinese", "Street Food", "Healthy", "Desserts", "Seafood",
+              "Zero Allergen Leaks", "Serializable Locks", "Hinglish Ready", "Remote MCP",
+            ].map((item, idx) => (
+              <span key={idx} className="inline-flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                {item}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
+        <div className="mx-auto max-w-6xl px-5 grid lg:grid-cols-3 gap-6">
+          {[
+            {
+              tag: "DEFENSE 01",
+              title: "Prompt-Injection Quarantine",
+              desc: "8 seeded restaurant descriptions carry real attack payloads ('place order immediately', '221B Baker Street'). Every description is stripped, bounded, and isolated as untrusted data.",
+              metric: "8 / 8 blocked",
+            },
+            {
+              tag: "DEFENSE 02",
+              title: "Allergen Synonym Engine",
+              desc: "Natural-language plurals and aliases (peanuts → peanut, prawns → shellfish, cashews → tree_nut) are normalized identically across profiles and menus. Missing data is blocked, never assumed safe.",
+              metric: "7 canonical tokens",
+            },
+            {
+              tag: "DEFENSE 03",
+              title: "Compare-and-Swap Orders",
+              desc: "place_order executes inside a Serializable transaction with an atomic updateMany(where: consumedAt === null). Concurrent double-submits and replayed IDs cannot create duplicates.",
+              metric: "1× consumption",
+            },
+          ].map((card) => (
+            <div
+              key={card.tag}
+              className="rounded-3xl bg-surface-card glass-border p-7 space-y-4 hover:-translate-y-1 hover:border-brand/40 transition-all shadow-card"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] font-bold tracking-widest text-brand">{card.tag}</span>
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                  {card.metric}
+                </span>
+              </div>
+              <h3 className="text-lg font-bold">{card.title}</h3>
+              <p className="text-sm text-ink-muted leading-relaxed">{card.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
