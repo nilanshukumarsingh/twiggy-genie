@@ -29,10 +29,13 @@ export default function RestaurantsPage() {
   const [openOnly, setOpenOnly] = useState(false);
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
     const load = async () => {
       setLoading(true);
+      setError(null);
       const params = new URLSearchParams({ city, limit: "30" });
       if (cuisine !== "All") params.set("cuisine", cuisine);
       if (query.trim()) params.set("q", query.trim());
@@ -40,14 +43,15 @@ export default function RestaurantsPage() {
       try {
         const res = await apiFetch<{ items: any[] }>(`/api/restaurants?${params}`);
         setItems(res.items || []);
-      } catch {
+      } catch (err: any) {
         setItems([]);
+        setError(err?.message || "Unable to reach the API server right now.");
       } finally {
         setLoading(false);
       }
     };
     void load();
-  }, [city, cuisine, query, openOnly]);
+  }, [city, cuisine, query, openOnly, reloadTick]);
 
   return (
     <SidebarShell showCart>
@@ -124,6 +128,23 @@ export default function RestaurantsPage() {
               {Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className="h-52 rounded-3xl bg-surface-card animate-pulse" />
               ))}
+            </div>
+          ) : error ? (
+            <div className="rounded-3xl bg-red-500/10 border border-red-500/30 p-8 text-center space-y-3">
+              <div className="text-sm font-semibold text-red-400">
+                Could not load restaurants from the API
+              </div>
+              <p className="text-xs text-ink-muted max-w-md mx-auto">{error}</p>
+              <button
+                onClick={() => setReloadTick((t) => t + 1)}
+                className="rounded-full bg-brand hover:bg-brand-hover px-5 py-2 text-xs font-semibold text-white shadow-glow transition-all"
+              >
+                Retry
+              </button>
+            </div>
+          ) : items.length === 0 ? (
+            <div className="rounded-3xl bg-surface-card glass-border p-10 text-center text-sm text-ink-muted">
+              No restaurants matched your current filters in {city}. Try clearing the search or switching cuisine.
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

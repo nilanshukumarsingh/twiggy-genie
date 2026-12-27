@@ -281,6 +281,59 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* HOW IT WORKS & 6 CITIES */}
+      <section className="mx-auto max-w-6xl px-5 py-24 space-y-16">
+        <div className="space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="font-mono text-xs uppercase tracking-widest text-brand">
+              03 — End-to-End Flow
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">
+              From craving to live delivery in four safe steps.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { step: "01", title: "Speak or Type", desc: "Order in English or Hinglish with budget, spice, rating, and ETA rules." },
+              { step: "02", title: "Policy Filter", desc: "Backend checks diet, normalized allergens, and open hours before any item enters your cart." },
+              { step: "03", title: "Preview & Lock", desc: "Generates a cryptographically random confirmationId bound to your cart version." },
+              { step: "04", title: "Live SSE Track", desc: "Atomic placement followed by real-time PLACED → DELIVERED updates." },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-3xl bg-surface-elevated glass-border p-6 space-y-3 hover:-translate-y-1 hover:border-brand/40 transition-all shadow-card"
+              >
+                <div className="font-mono text-xs font-bold text-brand">{item.step}</div>
+                <div className="font-semibold text-base">{item.title}</div>
+                <p className="text-xs text-ink-muted leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-[32px] bg-surface-elevated glass-border p-7 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center lg:text-left">
+            <div className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+              6 Cities Seeded Live
+            </div>
+            <div className="text-lg font-bold">20 restaurants • 500 dishes in every city</div>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune", "Chennai"].map((c) => (
+              <Link
+                key={c}
+                href={`/restaurants`}
+                data-cursor-color="amber"
+                className="rounded-full bg-surface-panel hover:bg-brand-muted hover:text-brand px-4 py-2 text-xs font-semibold transition-colors"
+              >
+                {c}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* MONUMENTAL CLOSING CTA */}
       <section className="relative px-5 py-28 text-center overflow-hidden">
         <div className="mx-auto max-w-3xl space-y-7 relative z-10">

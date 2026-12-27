@@ -17,59 +17,69 @@ const ORBIT_TOOLS = [
 
 export function McpOrbitConstellation() {
   const [active, setActive] = useState(0);
-  const radius = 152;
   const current = ORBIT_TOOLS[active] ?? ORBIT_TOOLS[0]!;
+  // Use percentage-based radius so pills stay cleanly distributed on desktop and mobile
+  const radiusPct = 44;
 
   return (
     <div className="grid lg:grid-cols-12 gap-10 items-center">
-      {/* Polar Orbital Ring */}
+      {/* Symmetrical Polar Orbital Ring */}
       <div className="lg:col-span-7 flex items-center justify-center">
-        <div className="relative h-[380px] w-[380px] sm:h-[420px] sm:w-[420px] flex items-center justify-center">
-          {/* Concentric math rings */}
-          <div className="absolute h-[304px] w-[304px] rounded-full border border-dashed border-brand/30" />
-          <div className="absolute h-[210px] w-[210px] rounded-full border border-white/10 dark:border-white/10 border-black/10" />
+        <div className="relative aspect-square w-full max-w-[440px]">
+          {/* Outer & inner concentric rings */}
+          <div className="absolute inset-[6%] rounded-full border border-dashed border-brand/35" />
+          <div className="absolute inset-[24%] rounded-full border border-black/10 dark:border-white/10" />
+
+          {/* Smooth rotating radar sweep dot */}
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-            className="absolute h-[304px] w-[304px] rounded-full"
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-[6%] rounded-full pointer-events-none"
           >
-            <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand shadow-glow" />
+            <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_16px_rgba(255,90,54,0.95)]" />
           </motion.div>
 
-          {/* Center Core */}
-          <div className="relative z-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-surface-elevated glass-border shadow-[0_0_50px_rgba(255,90,54,0.28)] text-center">
+          {/* Glowing center core */}
+          <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex h-24 w-24 sm:h-28 sm:w-28 flex-col items-center justify-center rounded-full bg-surface-elevated glass-border shadow-[0_0_55px_rgba(255,90,54,0.28)] text-center">
             <ShieldCheck size={22} className="text-brand mb-1" />
             <span className="font-mono text-xs font-bold text-ink">/mcp</span>
             <span className="text-[10px] text-ink-muted">8 Tools</span>
           </div>
 
-          {/* 8 Polar Nodes */}
+          {/* 8 Polar Nodes — positioning stays on plain outer div so Framer Motion never overrides translate() */}
           {ORBIT_TOOLS.map((tool, i) => {
             const angle = (i / ORBIT_TOOLS.length) * Math.PI * 2 - Math.PI / 2;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
+            const leftPct = 50 + Math.cos(angle) * radiusPct;
+            const topPct = 50 + Math.sin(angle) * radiusPct;
             const isSelected = active === i;
 
             return (
-              <motion.button
+              <div
                 key={tool.name}
-                onMouseEnter={() => setActive(i)}
-                onClick={() => setActive(i)}
-                initial={{ opacity: 0, scale: 0.7 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.04, duration: 0.35 }}
                 style={{
-                  transform: `translate(${x}px, ${y}px)`,
+                  left: `${leftPct}%`,
+                  top: `${topPct}%`,
+                  transform: "translate(-50%, -50%)",
                 }}
-                className={`absolute z-20 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-mono font-semibold whitespace-nowrap transition-all glass-border ${
-                  isSelected
-                    ? "bg-brand text-white shadow-glow scale-110 border-brand"
-                    : "bg-surface-elevated/95 text-ink-muted hover:text-ink hover:border-brand/50"
-                }`}
+                className="absolute z-20"
               >
-                {tool.name}
-              </motion.button>
+                <motion.button
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  data-cursor-color="emerald"
+                  initial={{ opacity: 0, scale: 0.75 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.04, duration: 0.3 }}
+                  className={`rounded-full px-2.5 sm:px-3.5 py-1.5 text-[9.5px] sm:text-[11px] font-mono font-semibold whitespace-nowrap transition-all glass-border shadow-card ${
+                    isSelected
+                      ? "bg-brand text-white shadow-glow scale-110 border-brand"
+                      : "bg-surface-elevated/95 text-ink-muted hover:text-ink hover:border-brand/50"
+                  }`}
+                >
+                  {tool.name}
+                </motion.button>
+              </div>
             );
           })}
         </div>
@@ -88,12 +98,12 @@ export function McpOrbitConstellation() {
             <span className="text-[11px] uppercase tracking-widest text-ink-muted font-semibold">
               MCP Tool Schema #{active + 1} / 8
             </span>
-            <span className="rounded-full bg-brand-muted px-2.5 py-0.5 font-mono text-[10px] text-brand font-semibold">
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] text-emerald-400 font-semibold">
               Streamable HTTP
             </span>
           </div>
 
-          <div className="font-mono text-2xl font-bold text-brand tracking-tight">
+          <div className="font-mono text-xl sm:text-2xl font-bold text-brand tracking-tight break-all">
             {current.name}
           </div>
 
