@@ -869,3 +869,41 @@ async function verifyPassword(hash: string, password: string): Promise<boolean> 
   const argon2 = (await import("argon2")).default;
   return argon2.verify(hash, password);
 }
+
+let vercelAppPromise: Promise<ReturnType<typeof Fastify>> | null = null;
+
+async function getVercelApp() {
+  if (!vercelAppPromise) {
+    vercelAppPromise = buildApp().then(async (instance) => {
+      await instance.ready();
+      return instance;
+    });
+  }
+  return vercelAppPromise;
+}
+
+/**
+ * Default serverless handler export required by Vercel's Fastify runtime
+ * when it loads apps/api/app.js directly.
+ */
+export default async function handler(req: any, res: any) {
+  try {
+    if (!req.socket) {
+      req.socket = { remoteAddress: "127.0.0.1" };
+    }
+    const instance = await getVercelApp();
+    instance.server.emit("request", req, res);
+  } catch (err) {
+    console.error("Vercel Fastify handler error:", err);
+    res.statusCode = 500;
+    res.setHeader("Content-Type", "application/json");
+    res.end(
+      JSON.stringify({
+        error: {
+          code: "INTERNAL_ERROR",
+          message: err instanceof Error ? err.message : "API initialization failed.",
+        },
+      })
+    );
+  }
+}
