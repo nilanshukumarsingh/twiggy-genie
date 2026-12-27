@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, Star, Clock, Plus } from "lucide-react";
 import { SidebarShell } from "@/components/sidebar-shell";
+import { CitySelect } from "@/components/city-select";
 import { useApp } from "@/components/app-context";
 import { apiFetch, formatInr } from "@/lib/api";
 
@@ -67,15 +68,7 @@ export default function RestaurantsPage() {
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-ink-muted"
             />
           </div>
-          <select
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            className="rounded-full bg-surface-elevated glass-border px-4 py-3 text-sm outline-none"
-          >
-            {CITIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
+          <CitySelect value={city} options={CITIES} onChange={setCity} />
           <button
             onClick={() => setOpenOnly((v) => !v)}
             className={`rounded-full px-4 py-3 text-xs font-semibold transition-all ${
@@ -89,7 +82,7 @@ export default function RestaurantsPage() {
         {/* Circular Cuisine Categories (Reference Screenshot 1) */}
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">Categories</h2>
-          <div className="flex gap-4 overflow-x-auto pb-2">
+          <div className="flex gap-4 overflow-x-auto px-3 py-3 -mx-3">
             {CUISINES.map((c) => {
               const active = cuisine === c.name;
               return (
@@ -99,15 +92,15 @@ export default function RestaurantsPage() {
                   className="flex flex-col items-center gap-2 shrink-0 group"
                 >
                   <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-full text-2xl transition-all glass-border ${
+                    className={`flex h-16 w-16 items-center justify-center rounded-full text-2xl transition-all border ${
                       active
-                        ? "bg-brand-muted border-brand shadow-glow scale-105"
-                        : "bg-surface-card group-hover:scale-105"
+                        ? "bg-brand-muted border-brand ring-2 ring-brand/40 ring-offset-2 ring-offset-surface shadow-sm scale-105"
+                        : "bg-surface-card border-black/10 dark:border-white/10 group-hover:border-brand/40 group-hover:scale-105"
                     }`}
                   >
                     {c.emoji}
                   </div>
-                  <span className={`text-[11px] font-medium ${active ? "text-brand" : "text-ink-muted"}`}>
+                  <span className={`text-[11px] font-medium ${active ? "text-brand font-semibold" : "text-ink-muted"}`}>
                     {c.name}
                   </span>
                 </button>
