@@ -44,8 +44,8 @@ export function SidebarShell({
 
   return (
     <div className="flex min-h-screen w-full bg-surface text-ink">
-      {/* Left Navigation Sidebar (inspired by dark rounded rail) */}
-      <aside className="hidden md:flex w-[88px] lg:w-[216px] shrink-0 flex-col justify-between bg-surface-elevated border-r px-3 lg:px-4 py-6 sticky top-0 h-screen">
+      {/* Left Navigation Sidebar — fixed so it stays pinned at all scroll positions */}
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-30 w-[88px] lg:w-[216px] flex-col justify-between bg-surface-elevated border-r px-3 lg:px-4 py-6">
         <div>
           <Link href="/" className="flex items-center gap-3 px-2 mb-8">
             <BrandLogo className="h-9 w-9 shrink-0" />
@@ -113,13 +113,17 @@ export function SidebarShell({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 flex flex-col pb-20 md:pb-0">
+      <main
+        className={`flex-1 min-w-0 flex flex-col pb-20 md:pb-0 md:ml-[88px] lg:ml-[216px] ${
+          showCart ? "xl:mr-[340px]" : ""
+        }`}
+      >
         {children}
       </main>
 
-      {/* Desktop Right Persistent Cart Panel */}
+      {/* Desktop Right Persistent Cart Panel — fixed so it stays pinned at all scroll positions */}
       {showCart && (
-        <aside className="hidden xl:flex w-[340px] shrink-0 flex-col bg-surface-elevated border-l sticky top-0 h-screen overflow-y-auto">
+        <aside className="hidden xl:flex fixed right-0 top-0 bottom-0 z-30 w-[340px] flex-col bg-surface-elevated border-l overflow-y-auto">
           <CartPanel />
         </aside>
       )}
