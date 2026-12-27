@@ -32,6 +32,7 @@ const CUISINE_VISUALS: Record<string, { emoji: string; grad: string }> = {
 };
 
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune", "Chennai"];
+const PAGE_SIZE = 9;
 
 export default function RestaurantsPage() {
   const { user, addDishToCart } = useApp();
@@ -39,31 +40,49 @@ export default function RestaurantsPage() {
   const [cuisine, setCuisine] = useState("All");
   const [query, setQuery] = useState("");
   const [openOnly, setOpenOnly] = useState(false);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
 
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setPage(1);
+  }, [city, cuisine, query, openOnly]);
+
   useEffect(() => {
     const load = async () => {
       setLoading(true);
       setError(null);
-      const params = new URLSearchParams({ city, limit: "30" });
+      const offset = (page - 1) * PAGE_SIZE;
+      const params = new URLSearchParams({
+        city,
+        limit: String(PAGE_SIZE),
+        offset: String(offset),
+      });
       if (cuisine !== "All") params.set("cuisine", cuisine);
       if (query.trim()) params.set("q", query.trim());
       if (openOnly) params.set("openOnly", "true");
       try {
-        const res = await apiFetch<{ items: any[] }>(`/api/restaurants?${params}`);
+        const res = await apiFetch<{ total: number; items: any[] }>(`/api/restaurants?${params}`);
         setItems(res.items || []);
+        setTotal(res.total ?? (res.items?.length || 0));
       } catch (err: any) {
         setItems([]);
+        setTotal(0);
         setError(err?.message || "Unable to reach the API server right now.");
       } finally {
         setLoading(false);
       }
     };
     void load();
-  }, [city, cuisine, query, openOnly, reloadTick]);
+  }, [city, cuisine, query, openOnly, page, reloadTick]);
+
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const startIdx = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const endIdx = Math.min(total, page * PAGE_SIZE);
 
   return (
     <SidebarShell showCart>
@@ -124,7 +143,9 @@ export default function RestaurantsPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Restaurants in {city}</h2>
-            <span className="text-xs text-ink-muted">{items.length} found</span>
+            <span className="text-xs text-ink-muted">
+              {total > 0 ? `Showing ${startIdx}–${endIdx} of ${total}` : "0 found"}
+            </span>
           </div>
 
           {loading ? (
@@ -151,6 +172,7 @@ export default function RestaurantsPage() {
               No restaurants matched your current filters in {city}. Try clearing the search or switching cuisine.
             </div>
           ) : (
+            <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map((r) => {
                 const topDish = r.matchingDishes?.[0];
@@ -230,6 +252,58 @@ export default function RestaurantsPage() {
                 );
               })}
             </div>
+
+            {totalPages > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t">
+                <span className="text-xs text-ink-muted">
+                  Page <strong className="text-ink">{page}</strong> of{" "}
+                  <strong className="text-ink">{totalPages}</strong>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    disabled={page === 1}
+                    onClick={() => {
+                      setPage((p) => Math.max(1, p - 1));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="rounded-full bg-surface-elevated glass-border px-4 py-1.5 text-xs font-medium hover:border-brand/50 disabled:opacity-35 transition-all"
+                  >
+                    Previous
+                  </button>
+                  {Array.from({ length: totalPages }).map((_, i) => {
+                    const num = i + 1;
+                    const active = num === page;
+                    return (
+                      <button
+                        key={num}
+                        onClick={() => {
+                          setPage(num);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className={`h-8 w-8 rounded-full text-xs font-semibold transition-all ${
+                          active
+                            ? "bg-brand text-white shadow-glow"
+                            : "bg-surface-elevated glass-border text-ink-muted hover:text-ink hover:border-brand/50"
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    );
+                  })}
+                  <button
+                    disabled={page === totalPages}
+                    onClick={() => {
+                      setPage((p) => Math.min(totalPages, p + 1));
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="rounded-full bg-surface-elevated glass-border px-4 py-1.5 text-xs font-medium hover:border-brand/50 disabled:opacity-35 transition-all"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
+            </>
           )}
         </section>
       </div>
