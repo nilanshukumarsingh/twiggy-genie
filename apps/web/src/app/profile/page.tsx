@@ -12,6 +12,7 @@ const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune", "Chennai"];
 
 export default function ProfilePage() {
   const { user, refreshUser, showToast } = useApp();
+  const [name, setName] = useState("");
   const [diet, setDiet] = useState("veg");
   const [city, setCity] = useState("Bengaluru");
   const [allergens, setAllergens] = useState<string[]>([]);
@@ -21,6 +22,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!user) return;
+    setName(user.name || "");
     const load = async () => {
       const res = await apiFetch<{ profile: any; preferences: any[] }>("/api/profile");
       if (res.profile) {
@@ -45,6 +47,7 @@ export default function ProfilePage() {
       await apiFetch("/api/profile", {
         method: "PATCH",
         body: JSON.stringify({
+          name: name.trim() || undefined,
           diet,
           city,
           allergens,
@@ -73,7 +76,43 @@ export default function ProfilePage() {
           </div>
         ) : (
           <>
+            {/* Account Summary Card */}
+            <div className="rounded-3xl bg-surface-card glass-border p-6 flex flex-wrap items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-xl font-bold text-white shadow-glow uppercase">
+                {(name || user.name || "T").slice(0, 1)}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-lg font-bold truncate">{name || user.name}</div>
+                <div className="text-xs text-ink-muted truncate">
+                  {user.email || "Guest / Demo Session"} • {city}
+                </div>
+              </div>
+              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-400 uppercase">
+                {diet}
+              </span>
+            </div>
+
             <form onSubmit={handleSave} className="rounded-3xl bg-surface-card glass-border p-6 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-ink-muted">Full Name</label>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="w-full rounded-2xl bg-surface-panel px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/40"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-ink-muted">Email</label>
+                  <input
+                    value={user.email || "Guest session (no email)"}
+                    disabled
+                    className="w-full rounded-2xl bg-surface-panel/60 px-4 py-3 text-sm text-ink-muted cursor-not-allowed"
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-medium text-ink-muted">City</label>

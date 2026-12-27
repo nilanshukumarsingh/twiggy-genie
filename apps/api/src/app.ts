@@ -322,6 +322,7 @@ export async function buildApp() {
   });
 
   const UpdateProfileSchema = z.object({
+    name: z.string().min(1).max(120).optional(),
     diet: z.string().optional(),
     allergens: z.array(z.string()).optional(),
     city: z.string().min(1).max(80).optional(),
@@ -332,6 +333,12 @@ export async function buildApp() {
   app.patch("/api/profile", async (req) => {
     const { userId } = await requireAuth(req);
     const body = UpdateProfileSchema.parse(req.body ?? {});
+    if (body.name !== undefined) {
+      await prisma.user.update({
+        where: { id: userId },
+        data: { name: body.name.trim() },
+      });
+    }
     const data: Prisma.UserProfileUpdateInput = {};
     if (body.diet !== undefined) data.diet = normalizeDiet(body.diet);
     if (body.allergens !== undefined) data.allergens = normalizeAllergens(body.allergens);
