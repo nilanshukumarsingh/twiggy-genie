@@ -10,6 +10,7 @@ import {
 import { assertDishSafe, CROSS_CONTACT_DISCLAIMER } from "./safety.js";
 import { computeCartTotals } from "./cart.js";
 import { getUserDefaultCoords, getUserSafetyProfile } from "./restaurants.js";
+import { orderSimulator } from "./simulator.js";
 
 const DEFAULT_CONFIRMATION_TTL_SEC = Number(process.env.CONFIRMATION_TTL_SECONDS ?? "300");
 
@@ -584,6 +585,7 @@ export async function listOrders(userId: string) {
 }
 
 export async function getOrderById(userId: string, orderId: string) {
+  await orderSimulator.syncOrderIfDue(orderId).catch(() => undefined);
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: {

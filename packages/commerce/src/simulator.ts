@@ -82,6 +82,20 @@ class OrderSimulatorService extends EventEmitter {
     }
   }
 
+  async syncOrderIfDue(orderId: string, stepMs = Number(process.env.ORDER_SIMULATOR_STEP_MS ?? "15000")) {
+    if (process.env.ORDER_SIMULATOR_ENABLED === "false") return false;
+    const effectiveStep = Math.max(2000, stepMs);
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { id: true, status: true, updatedAt: true },
+    });
+    if (!order) return false;
+    const nextStatus = this.getNextStatus(order.status);
+    if (!nextStatus) return false;
+    if (Date.now() - order.updatedAt.getTime() < effectiveStep) return false;
+    return this.advanceOrder(order.id, order.status, nextStatus);
+  }
+
   async advanceOrder(orderId: string, expectedFrom: OrderStatus, toStatus: OrderStatus) {
     const expectedNext = this.getNextStatus(expectedFrom);
     if (expectedNext !== toStatus) return false;
