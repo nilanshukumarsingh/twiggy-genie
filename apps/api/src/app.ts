@@ -52,8 +52,8 @@ const repoRoot = path.resolve(__dirname, "../../..");
 
 export async function buildApp() {
   const app = Fastify({
-    logger: process.env.NODE_ENV !== "test",
-    trustProxy: true,
+    logger: process.env.NODE_ENV !== "test" && !process.env.VERCEL,
+    trustProxy: process.env.VERCEL ? false : true,
   });
 
   const allowedOrigins = (process.env.CORS_ORIGINS ?? "http://localhost:3000")

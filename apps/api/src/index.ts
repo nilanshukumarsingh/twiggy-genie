@@ -21,6 +21,9 @@ async function getApp(): Promise<FastifyInstance> {
  */
 export default async function handler(req: any, res: any) {
   try {
+    if (!req.socket) {
+      req.socket = { remoteAddress: "127.0.0.1" };
+    }
     const app = await getApp();
     app.server.emit("request", req, res);
   } catch (err) {
