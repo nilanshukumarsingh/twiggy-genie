@@ -158,6 +158,7 @@ export default function LandingPage() {
           >
             <Link
               href="/genie"
+              data-cursor-label="OPEN"
               className="group inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-hover px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_rgba(255,90,54,0.4)] transition-all"
             >
               Start Ordering with Genie
@@ -165,6 +166,7 @@ export default function LandingPage() {
             </Link>
             <Link
               href="/restaurants"
+              data-cursor-label="MENU"
               className="inline-flex items-center gap-2 rounded-full bg-surface-elevated/70 backdrop-blur-md glass-border hover:border-brand/50 px-7 py-3.5 text-sm font-semibold transition-all"
             >
               Browse 120 Restaurants
