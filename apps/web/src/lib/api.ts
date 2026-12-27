@@ -1,13 +1,55 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL !== undefined
-    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")
-    : process.env.API_SERVICE_URL
-      ? process.env.API_SERVICE_URL.replace(/\/$/, "")
-      : "";
+function isLocalHostUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1" ||
+      parsed.hostname === "0.0.0.0"
+    );
+  } catch {
+    return false;
+  }
+}
 
-export const MCP_URL =
-  process.env.NEXT_PUBLIC_MCP_URL?.replace(/\/$/, "") ||
-  (API_URL ? `${API_URL}/mcp` : typeof window !== "undefined" ? `${window.location.origin}/mcp` : "/mcp");
+function resolveApiUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/$/, "");
+  // Never let a public HTTPS deployment (e.g. *.vercel.app) call http://localhost:4000,
+  // which triggers Chrome's "Access other apps and services on this device" prompt.
+  if (typeof window !== "undefined") {
+    const onLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!onLocalhost) {
+      if (configured && !isLocalHostUrl(configured)) return configured;
+      return "";
+    }
+    if (configured) return configured;
+    return "http://localhost:4000";
+  }
+
+  if (configured && !isLocalHostUrl(configured)) return configured;
+  if (process.env.API_SERVICE_URL) {
+    return process.env.API_SERVICE_URL.trim().replace(/\/$/, "");
+  }
+  return configured || "";
+}
+
+export const API_URL = resolveApiUrl();
+
+export const MCP_URL = (() => {
+  const configured = process.env.NEXT_PUBLIC_MCP_URL?.trim().replace(/\/$/, "");
+  if (typeof window !== "undefined") {
+    const onLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!onLocalhost) {
+      if (configured && !isLocalHostUrl(configured)) return configured;
+      return `${window.location.origin}/mcp`;
+    }
+  }
+  if (configured) return configured;
+  return API_URL ? `${API_URL}/mcp` : "/mcp";
+})();
 
 const TOKEN_KEY = "tg_bearer_token";
 
@@ -26,6 +68,7 @@ export async function apiFetch<T = any>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  const base = resolveApiUrl();
   const token = getStoredToken();
   const headers = new Headers(options.headers);
   if (!headers.has("Content-Type") && options.body) {
@@ -35,7 +78,7 @@ export async function apiFetch<T = any>(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${base}${path}`, {
     ...options,
     headers,
     credentials: "include",
