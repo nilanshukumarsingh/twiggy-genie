@@ -20,6 +20,17 @@ const CUISINES = [
   { name: "Seafood", emoji: "🦐" },
 ];
 
+const CUISINE_VISUALS: Record<string, { emoji: string; grad: string }> = {
+  "South Indian": { emoji: "🥞", grad: "from-amber-500/20 via-orange-500/10 to-transparent" },
+  "North Indian": { emoji: "🍛", grad: "from-orange-500/20 via-red-500/10 to-transparent" },
+  Biryani: { emoji: "🍚", grad: "from-yellow-500/20 via-amber-500/10 to-transparent" },
+  Chinese: { emoji: "🍜", grad: "from-rose-500/20 via-pink-500/10 to-transparent" },
+  "Street Food": { emoji: "🌮", grad: "from-emerald-500/20 via-teal-500/10 to-transparent" },
+  Healthy: { emoji: "🥗", grad: "from-green-500/20 via-emerald-500/10 to-transparent" },
+  Desserts: { emoji: "🍰", grad: "from-pink-500/20 via-violet-500/10 to-transparent" },
+  Seafood: { emoji: "🦐", grad: "from-sky-500/20 via-cyan-500/10 to-transparent" },
+};
+
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune", "Chennai"];
 
 export default function RestaurantsPage() {
@@ -143,58 +154,78 @@ export default function RestaurantsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map((r) => {
                 const topDish = r.matchingDishes?.[0];
+                const vis = CUISINE_VISUALS[r.cuisine] ?? {
+                  emoji: "🍽️",
+                  grad: "from-brand/20 via-orange-500/10 to-transparent",
+                };
                 return (
                   <div
                     key={r.id}
-                    className="rounded-3xl bg-surface-card glass-border p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 hover:border-brand/40 transition-all shadow-card"
+                    className={`group overflow-hidden rounded-3xl bg-surface-card glass-border flex flex-col justify-between hover:-translate-y-1 hover:border-brand/45 transition-all shadow-card ${
+                      r.isOpen ? "" : "opacity-70"
+                    }`}
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <Link
-                          href={`/restaurants/${r.id}`}
-                          className="font-semibold text-base hover:text-brand transition-colors"
-                        >
-                          {r.name}
-                        </Link>
+                    {/* Gradient Cuisine Banner */}
+                    <div
+                      className={`relative h-24 bg-gradient-to-br ${vis.grad} p-4 flex items-start justify-between border-b`}
+                    >
+                      <span className="text-4xl drop-shadow-sm group-hover:scale-110 transition-transform duration-200">
+                        {vis.emoji}
+                      </span>
+                      <div className="flex flex-col items-end gap-1.5">
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide ${
                             r.isOpen
-                              ? "bg-emerald-500/15 text-emerald-400"
-                              : "bg-red-500/15 text-red-400"
+                              ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/25"
+                              : "bg-red-500/20 text-red-400 border border-red-500/25"
                           }`}
                         >
                           {r.isOpen ? "OPEN" : "CLOSED"}
                         </span>
-                      </div>
-                      <div className="text-xs text-ink-muted">{r.cuisine}</div>
-                      <div className="flex items-center gap-3 text-xs">
-                        <span className="flex items-center gap-1 text-amber-400 font-semibold">
-                          <Star size={13} fill="currentColor" /> {r.rating}
-                        </span>
-                        <span className="flex items-center gap-1 text-ink-muted">
-                          <Clock size={13} /> ~{r.etaMinutes} min
+                        <span className="flex items-center gap-1 rounded-full bg-surface-elevated/80 backdrop-blur px-2 py-0.5 text-[11px] font-semibold text-amber-400">
+                          <Star size={11} fill="currentColor" /> {r.rating}
                         </span>
                       </div>
                     </div>
 
-                    {topDish && (
-                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-surface-panel px-3 py-2.5">
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-medium">{topDish.name}</div>
-                          <div className="text-xs font-bold text-brand">
-                            {formatInr(topDish.priceRupees)}
-                          </div>
-                        </div>
-                        <button
-                          disabled={!r.isOpen}
-                          onClick={() => void addDishToCart(topDish.id)}
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover disabled:opacity-30 transition-colors"
-                          title="Add to cart"
+                    {/* Card Body */}
+                    <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
+                      <div>
+                        <Link
+                          href={`/restaurants/${r.id}`}
+                          className="font-semibold text-base hover:text-brand transition-colors block truncate"
                         >
-                          <Plus size={15} />
-                        </button>
+                          {r.name}
+                        </Link>
+                        <div className="mt-1 flex items-center gap-2 text-xs text-ink-muted">
+                          <span>{r.cuisine}</span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <Clock size={12} /> ~{r.etaMinutes} min
+                          </span>
+                        </div>
                       </div>
-                    )}
+
+                      {topDish && (
+                        <div className="flex items-center justify-between gap-2 rounded-2xl bg-surface-panel px-3 py-2.5">
+                          <div className="min-w-0">
+                            <div className="truncate text-xs font-medium">{topDish.name}</div>
+                            <div className="text-xs font-bold text-brand">
+                              {formatInr(topDish.priceRupees)}
+                            </div>
+                          </div>
+                          <button
+                            disabled={!r.isOpen}
+                            onClick={() => void addDishToCart(topDish.id)}
+                            data-cursor-label="ADD"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover disabled:opacity-30 shadow-glow transition-all"
+                            title="Add to cart"
+                          >
+                            <Plus size={15} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 );
               })}
