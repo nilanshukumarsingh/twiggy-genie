@@ -2,6 +2,19 @@
 
 ## 1. System Boundaries
 
+```mermaid
+flowchart LR
+  Web["Next.js Web App (apps/web)"] -->|Same-origin HTTPS| API["Fastify API (apps/api)"]
+  Ext["MCP Inspector / External AI"] -->|Streamable HTTP + Bearer| MCP["/mcp Endpoint (packages/mcp)"]
+  API --> Agent["Genie AI Agent (packages/agent)"]
+  Agent -->|Official MCP Client| MCP
+  API --> Commerce["Commerce & Safety Engine (packages/commerce)"]
+  MCP --> Commerce
+  Commerce --> DB["Neon PostgreSQL + Prisma (packages/db)"]
+  Sim["Order Simulator"] --> DB
+  Sim -->|SSE /api/orders/:id/events| Web
+```
+
 - **Web Client (`apps/web`)**: Next.js App Router UI. Communicates with `apps/api` over HTTPS using httpOnly session cookies and/or Bearer tokens. Never contains database credentials, JWT secrets, or LLM API keys.
 - **API & MCP Host (`apps/api`)**: Fastify 5 server hosting REST endpoints (`/api/*`), authenticated SSE order event streams (`/api/orders/:id/events`), and the stateless remote MCP endpoint (`/mcp`).
 - **Genie Agent (`packages/agent`)**: Orchestrates multi-turn conversations, Hinglish/English intent understanding, and tool execution strictly via the official MCP TypeScript SDK `Client` connected over Streamable HTTP to `/mcp`.

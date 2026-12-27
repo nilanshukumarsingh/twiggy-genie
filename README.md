@@ -116,6 +116,39 @@ Response:
 | `track_order` | `orderId` | Fetch current lifecycle status and transition history |
 | `cancel_order` | `orderId` | Cancel an order while in `PLACED` or `ACCEPTED` status |
 
+## Test Login (Demo Account)
+
+- **Email:** `demo@twiggygenie.app`
+- **Password:** `GenieDemo@2026`
+- **Profile:** `veg` • excludes `peanut` • `Bengaluru` • `₹500` budget
+- *(Or click **Instant Demo** on `/genie` to mint a fresh isolated session with zero signup.)*
+
+## Feature Status
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Auth & Profile (`signup`, `login`, `me`, `logout`, `profile`, `addresses`) | ✅ Complete | Argon2id + `scrypt` fallback, JWT httpOnly cookie + Bearer, editable name |
+| Commerce API (search, filters, ETA, cart, orders, cancellation) | ✅ Complete | 120 restaurants, 3,000 dishes, Haversine ETA, closed-restaurant blocking |
+| Remote MCP Server (`/mcp`, 8 exact tools) | ✅ Complete | Stateless Streamable HTTP, Bearer-scoped, audit logging |
+| Genie AI Agent (`/genie`) | ✅ Complete | Real `/mcp` client, multi-turn, Hinglish, rich Markdown, tool traces |
+| Code-Level Guardrails | ✅ Complete | Diet, allergen synonyms, unknown-allergen block, ₹2,000 gate, injection filter |
+| Atomic Order Confirmation | ✅ Complete | `confirmationId` bound to `cartVersion`, `Serializable` transaction |
+| Live Order Tracking (SSE) | ✅ Complete | Real-time stream + serverless-safe automatic status progression |
+| Reproducible Evals (`eval:contract` / `eval:agent`) | ✅ Complete | 40/40 (`100%`), 0 constraint violations on live Neon DB |
+| Web UI & Custom Cursor | ✅ Complete | WebGL GLSL hero, orbital MCP ring, aurora spark cursor, light/dark mode |
+| Voice Input | ✅ Complete | Web Speech API with graceful text fallback |
+| Preference Memory | ✅ Complete | Learned from authenticated order history |
+
+## AI Usage Log
+
+| Stage | How AI Was Used |
+| --- | --- |
+| Architecture & Scaffolding | Designing the pnpm monorepo layout, Prisma schema, and strict TypeScript package boundaries |
+| Safety & Commerce Logic | Implementing deterministic diet/allergen normalizers, canonical Haversine ETA math, and serializable `confirmationId` locking |
+| Remote MCP & Agent Wiring | Building the stateless Streamable HTTP `/mcp` server and official MCP client integration |
+| Frontend & Motion | Authoring the WebGL GLSL fBM shader hero, polar-coordinate MCP constellation, custom spark cursor, and responsive `/genie` workspace |
+| Debugging & Verification | Fixing Neon cloud transaction timeouts, Fastify serverless `remoteAddress`/default-export crashes, and CI step ordering; verifying live endpoints |
+
 ## Measured Evaluation Results (`reports/eval-results.md`)
 
 Executed live against the Neon PostgreSQL database (`120` restaurants, `3,000` dishes) via `/api/eval/token` + Streamable HTTP `/mcp` across all `40` intents:
